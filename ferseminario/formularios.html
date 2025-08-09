@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Fuentes Confiables</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles (1).css">
+    <style>
+      /* Estilo general del formulario */
+      #form-encuesta {
+        background-color: #ffffff;
+        padding: 20px;
+        border-radius: 15px;
+        max-width: 500px;
+        margin: 30px auto;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        font-family: Arial, sans-serif;
+      }
+
+      #form-encuesta h2 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 20px;
+      }
+
+      #form-encuesta label {
+        display: block;
+        background-color: #f9f9f9;
+        padding: 10px 12px;
+        border-radius: 10px;
+        margin-bottom: 12px;
+        border: 1px solid #ddd;
+        color: #333;
+      }
+
+      #form-encuesta select,
+      #form-encuesta input[type="text"],
+      #form-encuesta input[type="radio"] {
+        margin-top: 5px;
+        padding: 8px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      #form-encuesta input[type="radio"] {
+        width: auto;
+        margin-right: 6px;
+      }
+
+      #form-encuesta button {
+        background-color: #2c89e8;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        margin-top: 20px;
+        width: 100%;
+        font-size: 16px;
+      }
+
+      #form-encuesta button:hover {
+        background-color: #1b6dc1;
+      }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Encuestas de Noticias Falsas</h1>
+    </header>
+    <main>
+        <form id="form-encuesta" method="POST" action="encuesta.php">
+            <h2>📊 Encuesta: Noticias Falsas</h2>
+
+            <label>¿Con qué frecuencia encuentras noticias falsas?</label><br>
+            <select name="frecuencia" required>
+                <option value="">Selecciona</option>
+                <option value="diario">A diario</option>
+                <option value="semanal">Varias veces por semana</option>
+                <option value="ocasional">Ocasionalmente</option>
+                <option value="nunca">Nunca</option>
+            </select><br><br>
+
+            <label>¿Qué medio crees que difunde más noticias falsas?</label><br>
+            <input type="text" name="medio" placeholder="Ej. Facebook, WhatsApp"><br><br>
+
+            <label>¿Te gustaría que una app verificara las noticias por ti?</label><br>
+            <input type="radio" name="app_verificacion" value="si" required> Sí<br>
+            <input type="radio" name="app_verificacion" value="no"> No<br><br>
+
+            <button type="submit">Enviar encuesta</button>
+        </form>
+        
+        <button onclick="window.history.back()" class="btn-fuentes">Regresar al Verificador</button>
+    </main>
+</body>
+</html>

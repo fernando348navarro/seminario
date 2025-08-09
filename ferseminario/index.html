@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Verificador de Noticias</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles (1).css">
+    <script>
+        <div class="container">
+            
+<h1>🔎 Verificador de Noticias</h1>
+
+<textarea id="noticia" placeholder="Escribe o pega la noticia aquí..."></textarea>
+<button onclick="verificarNoticia()">Verificar</button>
+<div id="resultado"></div>
+</div>
+
+        if (localStorage.getItem("logueado") !== "true") {
+            window.location.href = "login.html";
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Verificador de Noticias</h1>
+        <p>Bienvenido, <span id="nombreUsuario"></span></p>
+        <button onclick="window.location.href='fuentes.html'"class="btn-fuentes">Fuentes Confiables</button>
+<button onclick="window.location.href='leidas.html'"class="btn-leidas">Noticias Mas leidas</button>
+<button onclick="window.location.href='formularios.html'"class="formularios">Encuesta de Noticias Falsas</button>
+    </header>
+
+    <main>
+        <div class="card">
+        
+<h2>Verificador de Noticias</h2>
+<p>🔎 Escribe o pega una noticia para verificar si es confiable. Se analizará con palabras clave.</p>
+
+<label for="noticia"><strong>Noticia:</strong></label>
+<textarea id="noticia" rows="5" placeholder="Ej. El gobierno ha confirmado la existencia de vida en Marte..."></textarea>
+
+<br><br>
+<button onclick="verificarNoticia()">Verificar Noticia</button>
+
+<div id="resultado"></div>
+</div>
+
+<aside class="sidebar">
+<a href="https://www.exteriores.gob.es/es/PoliticaExterior/Paginas/LaLuchaContraLaDesinformacion.aspx" target="_blank">
+<img src="imagenes/banner.jpg" alt="Campaña contra la desinformación" style="width: 100%;">
+</a>
+<div>
+
+</div>
+
+
+</aside>
+    </main>
+
+    <footer>
+        &copy; 2025 Verificador de Noticias | <a href="#fff" onclick="cerrarSesion()">Cerrar sesión</a>
+    </footer>
+
+    <script>
+    
+        const usuario = JSON.parse(localStorage.getItem("usuarioActivo"));
+        document.getElementById("nombreUsuario").textContent = usuario?.nombre || "Invitado";
+
+        function cerrarSesion() {
+            localStorage.removeItem("logueado");
+            localStorage.removeItem("usuarioActivo");
+            window.location.href = "login.html";
+        }
+
+        function verificarNoticia() {
+            const texto = document.getElementById("noticia").value;
+            const resultadoDiv = document.getElementById("resultado");
+
+            if (texto.trim() === "") {
+                resultadoDiv.innerHTML = "<p style='color: red;'>Por favor escribe una noticia para verificar.</p>";
+                return;
+            }
+
+            resultadoDiv.innerHTML = "<p>Verificando, espera...</p>";
+
+            setTimeout(() => {
+                const esFalsa = texto.toLowerCase().includes("alien,extraterrestre, ") || texto.toLowerCase().includes("murió,innovacion,gobernador,planeta");
+                resultadoDiv.innerHTML = esFalsa ?
+                    `<p style="color: red;">🚫 La noticia parece ser <strong>FALSA</strong>.</p>` :
+                    `<p style="color: green;">✅ La noticia parece ser <strong>VERDADERA</strong>.</p>`;
+            }, 1500);
+            
+        }
+        
+
+    </script>
+</body>
+</html>

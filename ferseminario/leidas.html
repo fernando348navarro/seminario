@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+   <title>Noticias Más Leídas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles (1).css">
+<style>
+body {
+font-family: Arial, sans-serif;
+background-color: #fafafa;
+margin: 20px;
+}
+
+h2 {
+background-color: #c62828;
+color: white;
+padding: 10px 20px;
+border-radius: 5px;
+text-align: center;
+}
+
+.noticias {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 20px;
+margin-top: 20px;
+}
+
+.noticia {
+background-color: white;
+border: 1px solid #ddd;
+border-radius: 8px;
+overflow: hidden;
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+transition: transform 0.2s ease;
+}
+
+.noticia:hover {
+transform: scale(1.02);
+}
+
+.noticia img {
+width: 100%;
+height: 180px;
+object-fit: cover;
+}
+
+.noticia .contenido {
+padding: 15px;
+}
+
+.noticia .contenido h3 {
+margin: 0 0 10px;
+font-size: 18px;
+color: #333;
+}
+
+.noticia .contenido a {
+color: #1976d2;
+text-decoration: none;
+font-weight: bold;
+}
+
+.noticia .contenido a:hover {
+text-decoration: underline;
+}
+</style>
+</head>
+<body>
+
+<h2>🔝 Noticias Más Leídas</h2>
+
+<div class="noticias">
+<div class="noticia">
+    <a href="https://ciencia.nasa.gov/cambio-climatico/evidencia/" target="_blank"></a>
+<img src="https://es.gizmodo.com/app/uploads/2020/04/ko9dvude4cbzbkb6fmio.jpg" alt="Noticia 1">
+<div class="contenido">
+<h3>Descubren nuevo planeta similar a la Tierra</h3>
+<a href="https://www.nationalgeographic.com.es/ciencia/descubren-potencial-nuevo-planeta-similar-tierra-cinturon-kuiper_20726">Leer más</a>
+</div>
+</div>
+<div class="noticia">
+<a href="https://ciencia.nasa.gov/cambio-climatico/evidencia/" target="_blank">
+<img src="https://ciencia.nasa.gov/wp-content/uploads/sites/2/2024/01/co2-graph-072623-espanol.webp" alt="Noticia 1">
+<div class="contenido">
+<h3>Científicos explican el cambio climático</h3>
+<a href="https://ciencia.nasa.gov/cambio-climatico/evidencia/">Leer más</a>
+</div>
+</div>
+<div class="noticia">
+<img src="https://www.eluniversal.com.mx/resizer/v2/SGULYLHRSJB7XMSFDSUVZT2J3E.jpg?auth=8e7b9a9b1c7c998d2e9d81e4fcb2b06455b630c3ce63e68d6e942c84ba504ac0&smart=true&width=1100&height=666" alt="Noticia 3">
+<div class="contenido">
+<h3>Caen 18 presuntos miembros del CJNG en Aguascalientes; reportan bloqueos y quema de vehículos</h3>
+<a href="https://www.eluniversal.com.mx/nacion/caen-18-presuntos-miembros-del-cjng-en-aguascalientes-reportan-bloqueos-y-quema-de-vehiculos/">Leer más</a>
+</div>
+
+
+<button onclick="window.history.back()"class="btn-fuentes">Regresar al Verificador</button>
+        </main>
+    </body>
